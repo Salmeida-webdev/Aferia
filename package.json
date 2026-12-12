@@ -1,0 +1,14 @@
+{
+  "name": "aferia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "check": "node --check worker/src/index.js && node --check web/auth-crypto.js && node --check web/aferia.js && node --check web/portal.js"
+  }
+}

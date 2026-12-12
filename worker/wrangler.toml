@@ -1,0 +1,14 @@
+name = "aferia-api"
+main = "src/index.js"
+compatibility_date = "2026-12-12"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aferia-prod"
+database_id = "b9f3b5d5-e851-46e7-959b-8ef99e949672"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "STORAGE"
+bucket_name = "aferia-private"

@@ -1,0 +1,25 @@
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://aferia-api.aresta-mobilidade.workers.dev; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  X-Permitted-Cross-Domain-Policies: none
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+/index.html
+  Cache-Control: no-cache
+
+/aferia.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/portal.js
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/base.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/portal.css
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
