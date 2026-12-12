@@ -415,7 +415,8 @@ async function getWorkspace(user, env, origin) {
   if (!object) throw new ApiError(503, 'O arquivo da conta está temporariamente indisponível.')
   headers.set('Content-Type', 'application/json; charset=utf-8')
   headers.set('Content-Encoding', 'gzip')
-  return new Response(object.body, { status: 200, headers })
+  // R2 already stores gzip bytes. Prevent Workers from encoding them twice.
+  return new Response(object.body, { status: 200, headers, encodeBody: 'manual' })
 }
 
 async function putWorkspace(request, user, env, origin, ctx) {

@@ -217,9 +217,24 @@ describe('Aferia Worker API', () => {
     const other = await register(env, ctx)
     const otherData = await request('/api/workspace', { cookie: other.cookie }, env, ctx)
     assert.deepEqual(await json(otherData), { sources: [], revision: 0 })
-    const ownerData = await request('/api/workspace', { cookie: owner.cookie }, env, ctx)
-    const raw = await ownerData.arrayBuffer()
-    const decoded = await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+    // Node ignores encodeBody. Simulate Workers' automatic compression, then
+    // the single decoding step performed by fetch before response.json().
+    const NativeResponse = globalThis.Response
+    let ownerData
+    try {
+      globalThis.Response = class extends NativeResponse {
+        constructor(body, init) {
+          const auto = init?.headers?.get('Content-Encoding') === 'gzip' && init.encodeBody !== 'manual'
+          super(auto ? body.pipeThrough(new CompressionStream('gzip')) : body, init)
+        }
+      }
+      ownerData = await request('/api/workspace', { cookie: owner.cookie }, env, ctx)
+    } finally {
+      globalThis.Response = NativeResponse
+    }
+    assert.equal(ownerData.headers.get('Content-Encoding'), 'gzip')
+    const decoded = await new Response(ownerData.body.pipeThrough(new DecompressionStream('gzip'))).json()
+    assert.deepEqual(decoded, sources)
     assert.equal(decoded[0].id, sources[0].id)
     assert.equal(decoded[0].runs[0].rows[0].a[0], 'P-001')
 
